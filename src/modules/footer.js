@@ -1,6 +1,6 @@
 import { $ } from './env.js';
 
-/** Clock for Pejë. IANA has no Kosovo zone, Belgrade shares its time. */
+/** Clock for Prizren. IANA has no Kosovo zone, Belgrade shares its time. */
 export function initClock() {
   const el = $('#clock');
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Belgrade', hour: '2-digit', minute: '2-digit', second: '2-digit' });

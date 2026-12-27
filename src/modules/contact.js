@@ -12,6 +12,7 @@ export function initContact() {
     $('#form-submit').textContent = t(`form.send.${channel}`);
     $('#form-note').textContent = t(`form.note.${channel}`);
     status.textContent = '';
+    form.querySelectorAll('[aria-invalid="true"]').forEach((i) => { $(`#e-${i.name}`).textContent = t(`form.err.${i.name}`); });
     const a = (href, label) => `<a class="btn" href="${href}" target="_blank" rel="noopener"><span>${label}</span></a>`;
     links.innerHTML = [
       config.email && `<button class="btn" type="button" id="copy"><span>${t('copy.email')}</span></button>`,

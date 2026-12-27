@@ -8,7 +8,7 @@ export function initCarousel() {
   onLang(() => {
     $('#voices-title').textContent = t(testimonials.length ? 'voices.quotes' : 'voices.promises');
     track.innerHTML = testimonials.length
-      ? testimonials.map((q) => `<li class="glass"><blockquote>${esc(q.quote)}</blockquote><p>${esc(q.name)}, ${esc(q.role)}</p></li>`).join('')
+      ? testimonials.map((q) => `<li class="glass"><blockquote>${esc(q.quote)}</blockquote><p>${esc(q.name)} · ${esc(q.role)} · Fiverr</p></li>`).join('')
       : promises.map((p) => `<li class="glass"><h3>${pick(p)[0]}</h3><p>${pick(p)[1]}</p></li>`).join('');
   });
 

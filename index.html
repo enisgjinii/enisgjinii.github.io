@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Enis Gjini | 3D configurators and full-stack development</title>
-  <meta name="description" content="Enis Gjini is a full-stack developer in Pejë, Kosovo, and the founder of ANEN Builds. He makes real-time 3D product configurators and immersive websites.">
+  <meta name="description" content="Enis Gjini is a full-stack developer in Prizren, Kosovo, and the founder of ANEN Builds. He makes real-time 3D product configurators and immersive websites.">
   <link rel="canonical" href="https://enisgjinii.github.io/">
   <meta name="theme-color" content="#0d0c0b">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://enisgjinii.github.io/">
   <meta property="og:title" content="Enis Gjini | 3D products people can touch">
-  <meta property="og:description" content="Real-time product configurators and immersive 3D websites, from Pejë, Kosovo.">
+  <meta property="og:description" content="Real-time product configurators and immersive 3D websites, from Prizren, Kosovo.">
   <meta property="og:image" content="https://enisgjinii.github.io/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -27,10 +27,10 @@
     "url": "https://enisgjinii.github.io/",
     "jobTitle": "Full-Stack Developer",
     "worksFor": { "@type": "Organization", "name": "ANEN Builds", "url": "https://anenbuilds.com" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Pejë", "addressCountry": "XK" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Prizren", "addressCountry": "XK" },
     "knowsAbout": ["Three.js", "WebGL", "3D product configurators", "Next.js", "Shopify", "WebXR"],
     "knowsLanguage": ["en", "sq"],
-    "sameAs": ["https://github.com/enisgjinii", "https://linkedin.com/in/enisgjinii"]
+    "sameAs": ["https://github.com/enisgjinii", "https://www.linkedin.com/in/enisgjini", "https://www.fiverr.com/enisgjini", "https://www.behance.net/enisgjini", "https://x.com/_enisgjini"]
   }
   </script>
 
@@ -61,9 +61,11 @@
   <header class="nav" id="nav">
     <a class="nav__name" href="#top">Enis Gjini</a>
     <span class="nav__section" id="nav-section" aria-hidden="true"></span>
+    <nav class="nav__links" aria-label="Sections"><a href="#about" data-i18n="nav.about">About</a><a href="#services" data-i18n="nav.services">Services</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#work" data-i18n="nav.work">Work</a><a href="#offers" data-i18n="nav.offers">Prices</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav>
     <div class="nav__tools">
+      <button class="chip chip--key" id="palette-open" type="button" aria-label="Search the site" data-i18n-aria="palette.open">⌘K</button>
       <button class="chip" id="lang" type="button" lang="sq" aria-label="Shfaq faqen në shqip">Shqip</button>
-      <button class="chip" id="theme" type="button" aria-label="Switch to light theme" data-i18n-aria="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+      <button class="chip" id="theme" type="button" aria-label="Switch between light and dark theme" data-i18n-aria="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
       <button class="chip chip--solid" id="menu-open" type="button" aria-haspopup="dialog" data-i18n="menu">Menu</button>
     </div>
     <div class="nav__progress" aria-hidden="true"></div>
@@ -75,11 +77,16 @@
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#playground" data-i18n="nav.playground">Playground</a>
+      <a href="#offers" data-i18n="nav.offers">Prices</a>
       <a href="#github" data-i18n="nav.github">GitHub</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
   </dialog>
+
+  <nav class="rail" id="rail" aria-label="On this page"></nav>
+  <dialog class="palette" id="palette" aria-label="Search" data-lenis-prevent><input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Search" autocomplete="off"><ul id="palette-list" role="listbox"></ul></dialog>
 
   <main id="main">
     <section class="hero" id="top" data-section="Enis Gjini">
@@ -102,7 +109,7 @@
       <div class="wrap grid">
         <h2 class="h2" data-lines data-i18n="about.title">I like the part where the product starts moving.</h2>
         <div class="about__copy">
-          <p data-i18n="about.p1">I work from Pejë, Kosovo, and build the whole thing: the 3D scene, the interface around it, the pricing rules and the server behind them.</p>
+          <p data-i18n="about.p1">I work from Prizren, Kosovo, and build the whole thing: the 3D scene, the interface around it, the pricing rules and the server behind them.</p>
           <p data-i18n="about.p2">My studio, ANEN Builds, makes configurators, online shops and business software. I’m open to freelance work, collaborations and remote roles.</p>
         </div>
       </div>
@@ -110,7 +117,7 @@
       <dl class="wrap stats">
         <div><dd><span data-count="3">3</span>+</dd><dt data-i18n="stats.years">years building in public</dt></div>
         <div><dd><span data-count="75">75</span>+</dd><dt data-i18n="stats.projects">public repositories</dt></div>
-        <div><dd><span data-count="5">5</span></dd><dt data-i18n="stats.countries">countries with live work</dt></div>
+        <div><dd><span data-count="21">21</span></dd><dt data-i18n="stats.reviews">reviews on Fiverr</dt></div>
       </dl>
 
       <div class="wrap timeline">
@@ -127,10 +134,24 @@
       <p class="sr" data-i18n="about.skills">Skills: Three.js, React Three Fiber, GSAP, WebGL, Next.js, TypeScript, Node.js, PHP, Laravel, Supabase, Shopify and AR.js.</p>
     </section>
 
+    <section class="manifesto" aria-label="How I think"><div class="wrap"><p id="manifesto"></p></div></section>
+
     <section class="section services" id="services" data-section="Services" data-section-key="nav.services">
       <div class="wrap">
         <h2 class="h2" data-lines data-i18n="services.title">Five things I build.</h2>
         <div class="services__row" id="services-row"></div>
+      </div>
+    </section>
+
+    <section class="section process" id="process" data-section="Process" data-section-key="nav.process">
+      <div class="wrap">
+        <h2 class="h2" data-lines data-i18n="process.title">How a project goes.</h2>
+        <ol class="steps">
+          <li class="step" style="--i:0"><div><b>01</b><div><h3 data-i18n="step1.t">Brief</h3><p data-i18n="step1.p">You show me the product and what a customer should be able to change. I ask about files, prices and where it will live.</p></div></div></li>
+          <li class="step" style="--i:1"><div><b>02</b><div><h3 data-i18n="step2.t">Prototype</h3><p data-i18n="step2.p">A first 3D version you can open on your own phone, so we agree on the look and feel before the details.</p></div></div></li>
+          <li class="step" style="--i:2"><div><b>03</b><div><h3 data-i18n="step3.t">Build</h3><p data-i18n="step3.p">Options, pricing rules, cart or quote flow, then testing on the devices your customers use.</p></div></div></li>
+          <li class="step" style="--i:3"><div><b>04</b><div><h3 data-i18n="step4.t">Launch</h3><p data-i18n="step4.p">It goes into your shop or site. You get the code, the 3D files and notes on changing them.</p></div></div></li>
+        </ol>
       </div>
     </section>
 
@@ -141,6 +162,18 @@
       </div>
       <div class="projects__view" id="projects-view" tabindex="0" role="region" aria-label="Projects" data-i18n-aria="nav.projects">
         <ul class="projects__track" id="projects-track"></ul>
+      </div>
+    </section>
+
+    <section class="section archive-section" id="work" data-section="Work" data-section-key="nav.work">
+      <div class="wrap">
+        <h2 class="h2" data-lines data-i18n="work.title">More live work.</h2>
+        <p class="lead" data-i18n="work.lead">Shops, configurators, websites and apps you can open right now.</p>
+        <div class="filters" id="archive-filters" role="group" aria-label="Filter projects" data-i18n-aria="work.filter">
+          <button class="chip" type="button" data-kind="all" aria-pressed="true" data-i18n="work.all">All</button><button class="chip" type="button" data-kind="3d" aria-pressed="false">3D</button><button class="chip" type="button" data-kind="store" aria-pressed="false" data-i18n="work.store">Shops</button><button class="chip" type="button" data-kind="web" aria-pressed="false" data-i18n="work.web">Websites</button><button class="chip" type="button" data-kind="app" aria-pressed="false" data-i18n="work.app">Apps</button>
+        </div>
+        <ul class="archive" id="archive-grid"></ul>
+        <button class="btn" id="archive-more" type="button"><span data-i18n="work.more">Show all</span></button>
       </div>
     </section>
 
@@ -171,6 +204,14 @@
       </div>
     </section>
 
+    <section class="section offers-section" id="offers" data-section="Prices" data-section-key="nav.offers">
+      <div class="wrap">
+        <h2 class="h2" data-lines data-i18n="offers.title">Start small or go big.</h2>
+        <p class="lead" data-i18n="offers.lead">Starting prices from my Fiverr services. Tell me the scope and I’ll confirm the right one.</p>
+        <ul class="offers" id="offers-list"></ul>
+      </div>
+    </section>
+
     <section class="section github" id="github" data-section="GitHub" data-section-key="nav.github">
       <div class="wrap">
         <h2 class="h2" data-lines data-i18n="gh.title">What I’ve been committing.</h2>
@@ -188,6 +229,7 @@
     <section class="section voices" id="voices" data-section="Clients" data-section-key="nav.voices">
       <div class="wrap">
         <h2 class="h2" data-lines id="voices-title"></h2>
+        <p class="rating"><span id="rating"></span><a href="https://www.fiverr.com/enisgjini" target="_blank" rel="noopener" data-i18n="rating.all">Read every review on Fiverr</a></p>
         <div class="carousel" id="carousel" tabindex="0" role="region" aria-labelledby="voices-title"><ul class="carousel__track"></ul></div>
         <div class="carousel__nav">
           <button class="chip" type="button" data-dir="-1" aria-label="Previous" data-i18n-aria="prev">←</button>
@@ -203,6 +245,7 @@
           <p class="lead" data-i18n="contact.lead">Tell me what it is and what a customer should be able to change. That’s enough to start.</p>
           <div class="contact__links" id="contact-links"></div>
         </div>
+        <noscript><p>This site needs JavaScript for its projects and contact form. You can reach me on <a href="https://www.linkedin.com/in/enisgjini">LinkedIn</a> or <a href="https://www.fiverr.com/enisgjini">Fiverr</a>, or see my code on <a href="https://github.com/enisgjinii">GitHub</a>.</p></noscript>
         <form class="contact__form glass" id="contact-form" novalidate>
           <div class="field"><label for="f-name" data-i18n="form.name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
           <div class="field"><label for="f-email" data-i18n="form.email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email"></p></div>
@@ -216,16 +259,19 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap footer__row">
-      <p><span data-i18n="footer.time">Local time in Pejë</span> <time id="clock"></time></p>
-      <p><a href="https://github.com/enisgjinii">GitHub</a> <a href="https://linkedin.com/in/enisgjinii">LinkedIn</a> <a href="https://anenbuilds.com">ANEN Builds</a></p>
-      <a class="btn" data-magnetic href="#top"><span data-i18n="footer.top">Back to top</span></a>
+    <a class="footer__cta" href="#contact" aria-label="Start a project" data-i18n-aria="cta.start"><span class="footer__cta-track" aria-hidden="true"><span data-i18n="footer.cta">Let’s build it</span><span data-i18n="footer.cta">Let’s build it</span><span data-i18n="footer.cta">Let’s build it</span><span data-i18n="footer.cta">Let’s build it</span></span></a>
+    <div class="wrap footer__cols">
+      <div><h2 data-i18n="footer.time">Local time in Prizren</h2><p class="footer__time"><time id="clock"></time></p><a class="btn" data-magnetic href="#top"><span data-i18n="footer.top">Back to top</span></a></div>
+      <nav aria-label="Footer"><h2 data-i18n="footer.explore">Explore</h2><a href="#about" data-i18n="nav.about">About</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#work" data-i18n="nav.work">Work</a><a href="#playground" data-i18n="nav.playground">Playground</a><a href="#offers" data-i18n="nav.offers">Prices</a></nav>
+      <div><h2 data-i18n="footer.else">Elsewhere</h2><a href="https://github.com/enisgjinii">GitHub</a><a href="https://www.linkedin.com/in/enisgjini">LinkedIn</a><a href="https://www.fiverr.com/enisgjini">Fiverr</a><a href="https://www.behance.net/enisgjini">Behance</a><a href="https://x.com/_enisgjini">X</a></div>
+      <div><h2 data-i18n="footer.company">My company</h2><a href="https://anenbuilds.com">ANEN Builds</a><a href="https://www.salonzaapp.com">Salonza</a></div>
     </div>
     <p class="footer__name" aria-hidden="true">Enis Gjini</p>
+    <p class="wrap footer__legal"><span>© 2026 Enis Gjini</span><span data-i18n="footer.made">Built with Three.js, GSAP and Lenis</span></p>
   </footer>
 
   <dialog class="case" id="case" aria-labelledby="case-title" data-lenis-prevent></dialog>
-  <noscript><style>.preloader,.curtain,.cursor,.play__panel{display:none!important}</style></noscript>
+  <noscript><style>.preloader,.curtain,.cursor,.rail,#theme,#lang,#menu-open,#palette-open,.manifesto,#services,#projects,#work,#playground,#offers,#github,#voices,#contact-form{display:none!important}</style></noscript>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

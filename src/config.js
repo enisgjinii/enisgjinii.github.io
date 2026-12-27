@@ -8,9 +8,9 @@ export const config = {
   whatsapp: '', // international format, digits only, e.g. '38344123456'
   calendly: '', // e.g. 'https://calendly.com/your-name/intro'
 
-  linkedin: 'https://linkedin.com/in/enisgjinii',
+  linkedin: 'https://www.linkedin.com/in/enisgjini',
   studio: 'https://anenbuilds.com',
 
   // Repositories never listed in the GitHub section.
-  hiddenRepos: ['enisgjinii', 'enisgjinii.github.io', 'SnackAura', 'nuhi-gartenbau', 'tf-schwimmbadbau', 'skafshop', 'Packiure-Ecom-Rolodex-Design-Sept-30', 'ConfigureX', 'FivSync'],
+  hiddenRepos: ['enisgjinii', 'enisgjinii.github.io', 'SnackAura', 'nuhi-gartenbau', 'tf-schwimmbadbau', 'skafshop', 'Packiure-Ecom-Rolodex-Design-Sept-30', 'ConfigureX', 'FivSync', 'AR.js-Studio'],
 };

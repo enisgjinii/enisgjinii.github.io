@@ -2,6 +2,7 @@
 // available through the authenticated API, so this runs at build time.
 //   GITHUB_TOKEN=$(gh auth token) pnpm github-data
 import fs from 'node:fs';
+import { config } from '../src/config.js';
 
 const login = process.env.GITHUB_LOGIN || 'enisgjinii';
 const token = process.env.GITHUB_TOKEN;
@@ -20,6 +21,6 @@ fs.writeFileSync(new URL('../public/github.json', import.meta.url), JSON.stringi
   updated: new Date().toISOString(),
   total: cal.totalContributions,
   weeks: cal.weeks.map((w) => w.contributionDays.map((d) => [d.date, d.contributionCount, d.weekday])),
-  repos: data.user.repositories.nodes.map((r) => ({ name: r.name, url: r.url, description: r.description, language: r.primaryLanguage?.name ?? null, pushed: r.pushedAt })),
+  repos: data.user.repositories.nodes.filter((r) => !config.hiddenRepos.includes(r.name)).map((r) => ({ name: r.name, url: r.url, description: r.description, language: r.primaryLanguage?.name ?? null, pushed: r.pushedAt })),
 }));
 console.log(`Saved ${cal.totalContributions} contributions`);

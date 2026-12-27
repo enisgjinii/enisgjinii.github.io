@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { reduced, $, $$ } from './env.js';
+import { scrollToTarget } from './scroll.js';
 
 gsap.registerPlugin(SplitText);
 const splits = [];
@@ -20,6 +21,8 @@ export function heroIntro() {
 /** Holds the hero in place while the lamp comes apart. Must run before other pins. */
 export function initHeroPin() {
   if (reduced) return;
+  // Keyboard focus must not land on the faded-out hero links.
+  $('.hero__text').addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && scrollY > 50) scrollToTarget('#top', true); });
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=90%', pin: true, scrub: true } })
     .to('.hero__text', { yPercent: -18, opacity: 0, duration: 0.45, ease: 'none' }, 0.1)
     .to('.hero__hint', { autoAlpha: 0, duration: 0.15 }, 0)

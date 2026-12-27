@@ -15,6 +15,33 @@ export function initScroll() {
 }
 export const lockScroll = (on) => (on ? lenis?.stop() : lenis?.start());
 
+/**
+ * Crossing the pin breakpoint adds or removes thousands of pixels, so remember
+ * which section the reader is in and put them back there.
+ */
+export function keepPlace(query) {
+  let spot = null, crossed = false, timer = 0;
+  const box = (el) => el.closest('.pin-spacer') ?? el;
+  const save = () => {
+    if (timer) return;
+    const el = $$('[data-section]').filter((s) => box(s).getBoundingClientRect().top <= 1).pop();
+    spot = el && { el, offset: -box(el).getBoundingClientRect().top };
+  };
+  const restore = () => {
+    if (crossed && spot) {
+      ScrollTrigger.refresh();
+      lenis?.resize();
+      const y = box(spot.el).getBoundingClientRect().top + scrollY + Math.min(spot.offset, box(spot.el).offsetHeight - 1);
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+    }
+    crossed = false; timer = 0; save();
+  };
+  const settle = () => { clearTimeout(timer); timer = setTimeout(restore, 400); };
+  addEventListener('scroll', save, { passive: true });
+  addEventListener('resize', settle);
+  matchMedia(query).addEventListener('change', () => { crossed = true; settle(); });
+}
+
 export function scrollToTarget(target, immediate = false) {
   // Pinned sections move, so aim at the spacer GSAP leaves in their place.
   const el = $(target), goal = el?.closest('.pin-spacer') ?? el;

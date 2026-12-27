@@ -48,5 +48,5 @@ dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
 .footer__row{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
 .footer__row a:not(.btn){display:inline-block;padding:10px 12px 10px 0}
 #clock{font-variant-numeric:tabular-nums}
-.footer__name{font:700 clamp(4rem,20.5vw,24rem)/.9 var(--display);letter-spacing:-.065em;text-align:center;white-space:nowrap;margin:.18em 0 -.09em}
+.footer__name{font:700 clamp(4rem,20.5vw,24rem)/.9 var(--display);letter-spacing:-.065em;text-align:center;white-space:nowrap;margin:.18em 0 .06em}
 .footer__name span{display:inline-block}

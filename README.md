@@ -21,7 +21,9 @@ Needs Node 22 or newer and pnpm.
 | Email, WhatsApp, Calendly, hidden repositories | `src/config.js` |
 | Projects and case studies (English and Albanian) | `src/data/projects.js` |
 | Services | `src/data/services.js` |
-| Testimonials | `src/data/testimonials.js` |
+| Fiverr reviews | `src/data/testimonials.js` |
+| More live work (thumbnails in `public/media/work`) | `src/data/archive.js` |
+| Fiverr rating, services and prices | `src/data/fiverr.js` |
 | English page text | `index.html` |
 | Albanian page text | `src/i18n/sq.js` |
 | Colours, fonts and spacing | `src/styles/base.css` |

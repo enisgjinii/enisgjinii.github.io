@@ -3,7 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects, art } from '../data/projects.js';
 import { onLang, pick, t } from '../i18n/index.js';
 import { $, $$, drawing, finePointer, reduced } from './env.js';
-import { lockScroll } from './scroll.js';
+import { lockScroll, keepPlace } from './scroll.js';
 import { draw } from './reveal.js';
 import { tilt } from './cursor.js';
 
@@ -23,7 +23,7 @@ function openCase(p) {
   const links = [p.url && `<a class="btn btn--accent" href="${p.url}" target="_blank" rel="noopener"><span>${t('case.visit')}</span></a>`, p.code && `<a class="btn" href="${p.code}" target="_blank" rel="noopener"><span>${t('case.code')}</span></a>`].filter(Boolean).join('');
   d.innerHTML = `<button class="chip chip--solid case__close" type="button">${t('close')}</button>
     <div class="case__media">${p.media ? video(p.media, `poster="/media/${p.media}.webp" ${reduced ? 'controls' : 'autoplay'}`) : media(p)}</div>
-    <div class="case__body"><h2 id="case-title">${p.title}</h2><p>${c.about}</p>
+    <div class="case__body"><h2 id="case-title">${c.title ?? p.title}</h2><p>${c.about}</p>
     <dl><div><dt>${t('case.role')}</dt><dd>${c.role}</dd></div><div><dt>${t('case.result')}</dt><dd>${c.result}</dd></div><div><dt>${t('case.stack')}</dt><dd>${p.tags.join(', ')}</dd></div></dl>
     <div class="case__links">${links}</div></div>`;
   d.showModal(); d.scrollTop = 0; lockScroll(true);
@@ -37,9 +37,9 @@ export function initProjects() {
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
   modal.addEventListener('close', () => { lockScroll(false); $('video', modal)?.pause(); });
 
-  track.innerHTML = projects.map((p) => `<li class="project"><button type="button" aria-haspopup="dialog"><span class="project__media">${media(p)}</span><span class="project__row"><strong class="h3">${p.title}</strong><span data-type></span></span><span class="project__line" data-line></span></button></li>`).join('');
+  track.innerHTML = projects.map((p) => `<li class="project"><button type="button" aria-haspopup="dialog"><span class="project__media">${media(p)}</span><span class="project__row"><strong class="h3" data-title></strong><span data-type></span></span><span class="project__line" data-line></span></button></li>`).join('');
   const cards = $$('.project', track);
-  onLang(() => cards.forEach((c, i) => { $('[data-type]', c).textContent = pick(projects[i]).type; $('[data-line]', c).textContent = pick(projects[i]).line; }));
+  onLang(() => cards.forEach((c, i) => { $('[data-title]', c).textContent = pick(projects[i]).title ?? projects[i].title; $('[data-type]', c).textContent = pick(projects[i]).type; $('[data-line]', c).textContent = pick(projects[i]).line; }));
 
   cards.forEach((card, i) => {
     const btn = $('button', card), box = $('.project__media', card);
@@ -55,7 +55,9 @@ export function initProjects() {
   }
 
   if (reduced) return;
-  gsap.matchMedia().add('(min-width: 1000px) and (min-height: 620px)', () => {
+  const wide = '(min-width: 1000px) and (min-height: 620px)';
+  keepPlace(wide);
+  gsap.matchMedia().add(wide, () => {
     section.classList.add('is-pinned');
     view.scrollLeft = 0; view.removeAttribute('tabindex');
     const run = () => track.scrollWidth - innerWidth;
