@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://enisgjinii.github.io/sitemap.xml

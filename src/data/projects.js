@@ -1,0 +1,48 @@
+// Card fields: `media` is a clip in /public/media (webp poster + webm + mp4),
+// `still` is a poster only, `art` is an SVG drawing that animates on hover.
+// `role` and `result` describe only what the code or live site shows.
+export const projects = [
+  { id: 'grill', title: 'Grill King Outdoor', media: 'grill', tags: ['React Three Fiber', 'Vite', 'Shopify'], url: 'https://grillkingbbqs-and-pergola.vercel.app',
+    en: { type: '3D configurator', line: 'Gazebos and outdoor kitchens, sized to the millimetre.', about: 'Customers choose a structure, size, finish, walls and kitchen modules and see each change in a 3D yard with live dimensions.', role: '3D scene, interface, quote flow and Shopify cart connection.', result: 'Embedded on the Grill King storefront in Australia.' },
+    sq: { type: 'Konfigurator 3D', line: 'Gazebo dhe kuzhina të jashtme, me saktësi milimetri.', about: 'Klienti zgjedh strukturën, madhësinë, ngjyrën, muret dhe modulet e kuzhinës dhe sheh çdo ndryshim në një oborr 3D me përmasa reale.', role: 'Skena 3D, ndërfaqja, kërkesa për ofertë dhe lidhja me shportën e Shopify.', result: 'I vendosur në dyqanin online të Grill King në Australi.' } },
+  { id: 'fivsync', title: 'FivSync', art: 'chat', tags: ['Chrome MV3', 'JavaScript', 'Firebase', 'Stripe'],
+    en: { type: 'Chrome extension', line: 'Fiverr conversations, exported and searchable.', about: 'An extension and workspace, also known as Fiverr Extractor, that turns inbox conversations into Markdown, JSON, CSV or PDF. An independent tool, not affiliated with Fiverr.', role: 'Extension, web workspace, accounts and billing.', result: 'Working extension with four export formats, Pro plans and AI analysis.' },
+    sq: { type: 'Shtesë për Chrome', line: 'Bisedat e Fiverr, të eksportuara dhe të kërkueshme.', about: 'Një shtesë dhe hapësirë pune, e njohur edhe si Fiverr Extractor, që i kthen bisedat në Markdown, JSON, CSV ose PDF. Mjet i pavarur, pa lidhje me Fiverr.', role: 'Shtesa, hapësira web, llogaritë dhe pagesat.', result: 'Shtesë funksionale me katër formate eksporti, plane Pro dhe analizë me AI.' } },
+  { id: 'pipowagen', title: 'Pipowagen Model D', media: 'pipowagen', tags: ['React Three Fiber', 'Blender'], url: 'https://pipowagen-model-d.vercel.app', code: 'https://github.com/enisgjinii/pipowagen-model-d',
+    en: { type: '3D concept', line: 'A wagon house you can resize and look inside.', about: 'A concept viewer with exterior, interior and plan views, adjustable length and width, and exterior colours.', role: 'Modelling in Blender, 3D scene and interface.', result: 'Public interactive demo. A concept, not an official product.' },
+    sq: { type: 'Koncept 3D', line: 'Një shtëpi-karrocë që mund ta ndryshosh dhe ta shohësh nga brenda.', about: 'Një koncept me pamje të jashtme, të brendshme dhe plan, me gjatësi, gjerësi dhe ngjyra të ndryshueshme.', role: 'Modelimi në Blender, skena 3D dhe ndërfaqja.', result: 'Demo publike interaktive. Koncept, jo produkt zyrtar.' } },
+  { id: 'cleaner', title: 'AI PC Cleaner', art: 'sweep', tags: ['Desktop app', 'AI'],
+    en: { type: 'Desktop app', line: 'A PC cleaner that uses AI.', about: 'A desktop application for cleaning up a computer, with AI built in.', role: 'Design and development.', result: 'Comes with its own documentation site.' },
+    sq: { type: 'Aplikacion desktop', line: 'Pastrues kompjuteri që përdor AI.', about: 'Një aplikacion desktop për pastrimin e kompjuterit, me AI të integruar.', role: 'Dizajni dhe zhvillimi.', result: 'Ka faqen e vet të dokumentacionit.' } },
+  { id: 'box', title: 'Box Studio', media: 'box', tags: ['Next.js', 'Three.js', 'Shopify'], url: 'https://box-customization-tool.vercel.app', code: 'https://github.com/enisgjinii/box-customization-tool',
+    en: { type: '3D configurator', line: 'Luxury packaging that opens, folds and prices itself.', about: 'Five steps from design to ribbon. The box opens and closes in 3D while the price updates with quantity and finish.', role: '3D scene, pricing logic and checkout integration.', result: 'Public interactive demo with Shopify checkout support.' },
+    sq: { type: 'Konfigurator 3D', line: 'Ambalazh luksoz që hapet, paloset dhe llogarit çmimin.', about: 'Pesë hapa nga dizajni te shiriti. Kutia hapet dhe mbyllet në 3D, kurse çmimi ndryshon sipas sasisë dhe përfundimit.', role: 'Skena 3D, logjika e çmimit dhe integrimi i pagesës.', result: 'Demo publike interaktive me mbështetje për pagesë në Shopify.' } },
+  { id: 'ar', title: 'AR.js Studio', art: 'marker', tags: ['AR.js', 'HTML'], code: 'https://github.com/enisgjinii/AR.js-Studio',
+    en: { type: 'WebAR', line: '3D models through a phone camera, in the browser.', about: 'A compact augmented reality scene that runs from one HTML page, with its 3D models and textures bundled.', role: 'AR scene and assets.', result: 'Open source, and runs without a build step.' },
+    sq: { type: 'WebAR', line: 'Modele 3D përmes kamerës së telefonit, në shfletues.', about: 'Një skenë e vogël e realitetit të shtuar që punon nga një faqe HTML, me modelet dhe teksturat 3D brenda.', role: 'Skena AR dhe materialet.', result: 'Kod i hapur, punon pa hap ndërtimi.' } },
+  { id: 'mimic', title: 'Project Mimic', still: 'mimic', tags: ['Next.js', 'Three.js', 'Supabase', 'Wix'], code: 'https://github.com/enisgjinii/project-mimic',
+    en: { type: '3D configurator', line: 'Glass doors, seen in the room before ordering.', about: 'A door and window configurator with room views, measuring tools, live project pricing and PDF quotes.', role: '3D scene, pricing, admin panel and Wix checkout.', result: 'A full path from first measurement to order.' },
+    sq: { type: 'Konfigurator 3D', line: 'Dyer xhami, të para në dhomë para porosisë.', about: 'Konfigurator për dyer dhe dritare me pamje dhome, mjete matjeje, çmim të drejtpërdrejtë dhe oferta PDF.', role: 'Skena 3D, çmimet, paneli i administrimit dhe pagesa në Wix.', result: 'Rrugë e plotë nga matja e parë te porosia.' } },
+  { id: 'stitch', title: 'thestitchAI', art: 'stitch', tags: ['WordPress', 'PHP', 'JavaScript'], code: 'https://github.com/enisgjinii/thestitchAI',
+    en: { type: 'WordPress website', line: 'Custom themes and plugins for TheStitch AI.', about: 'The WordPress codebase behind TheStitch AI, with custom themes, plugins and deployment assets.', role: 'WordPress development.', result: 'Source is public on GitHub.' },
+    sq: { type: 'Faqe WordPress', line: 'Tema dhe shtojca të personalizuara për TheStitch AI.', about: 'Kodi WordPress i TheStitch AI, me tema, shtojca dhe materiale publikimi të personalizuara.', role: 'Zhvillim në WordPress.', result: 'Kodi është publik në GitHub.' } },
+  { id: 'kompsos', title: 'Kompsos', media: 'kompsos', tags: ['React Three Fiber', 'Vite'], url: 'https://3d-jewelry-configurator.vercel.app', code: 'https://github.com/enisgjinii/3d-jewelry-configurator',
+    en: { type: '3D concept', line: 'A charm bangle you design letter by letter.', about: 'Metal, border, size and sliding letter charms, rendered in real time with a full price breakdown.', role: '3D scene, materials and interface.', result: 'Public interactive demo.' },
+    sq: { type: 'Koncept 3D', line: 'Një byzylyk që e dizajnon shkronjë pas shkronje.', about: 'Metali, bordura, madhësia dhe shkronjat rrëshqitëse, në kohë reale me ndarje të plotë të çmimit.', role: 'Skena 3D, materialet dhe ndërfaqja.', result: 'Demo publike interaktive.' } },
+  { id: 'wedding', title: 'Wedding invitation', art: 'rings', tags: ['HTML', 'CSS', 'JavaScript'],
+    en: { type: 'Website', line: 'An invitation with a countdown and RSVP.', about: 'A one-page invitation with a countdown, photo gallery, the couple’s story and an RSVP form.', role: 'Design and development.', result: 'Used for a wedding in 2024.' },
+    sq: { type: 'Faqe web', line: 'Ftesë me numërim mbrapsht dhe konfirmim pjesëmarrjeje.', about: 'Ftesë në një faqe me numërim mbrapsht, galeri fotosh, historinë e çiftit dhe formular konfirmimi.', role: 'Dizajni dhe zhvillimi.', result: 'U përdor për një dasmë në vitin 2024.' } },
+  { id: 'docs', title: 'PC-Cleaner docs', art: 'docs', tags: ['Documentation', 'Static site'],
+    en: { type: 'Documentation', line: 'The manual for AI PC Cleaner.', about: 'A documentation site that accompanies the AI PC Cleaner desktop app.', role: 'Writing, design and development.', result: 'One place for the app’s documentation.' },
+    sq: { type: 'Dokumentacion', line: 'Manuali i AI PC Cleaner.', about: 'Faqe dokumentacioni që shoqëron aplikacionin desktop AI PC Cleaner.', role: 'Shkrimi, dizajni dhe zhvillimi.', result: 'Një vend i vetëm për dokumentacionin e aplikacionit.' } },
+];
+
+// Line drawings (viewBox 0 0 320 200) for projects without footage.
+export const art = {
+  chat: 'M40 50h130v46H84l-18 16V96H40ZM280 104H160v44h84l16 14v-14h20ZM60 66h84M60 80h52M180 120h72M180 132h40',
+  sweep: 'M160 30a70 70 0 1 0 70 70M160 52a48 48 0 1 0 48 48M160 74a26 26 0 1 0 26 26M160 100 226 40M238 28l8-8M250 44l12-4',
+  marker: 'M70 60V36h24M226 36h24v24M250 140v24h-24M94 164H70v-24M160 52l44 24v48l-44 24-44-24V76ZM116 76l44 24 44-24M160 100v48',
+  stitch: 'M24 120c30-70 60-70 80 0s50 50 80-10 60-50 112 0M40 150l12-12M80 164l12-12M120 164l12-12M160 158l12-12M200 150l12-12M240 146l12-12',
+  rings: 'M136 60a48 48 0 1 0 0 96 48 48 0 1 0 0-96ZM188 60a48 48 0 1 0 0 96 48 48 0 1 0 0-96ZM126 44l10-16h16l10 16-18 18Z',
+  docs: 'M92 28h96l40 40v104H92ZM188 28v40h40M112 88h92M112 108h92M112 128h64M112 148h80',
+};

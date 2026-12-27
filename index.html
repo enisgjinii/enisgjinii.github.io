@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enis Gjini | 3D configurators and full-stack development</title>
+  <meta name="description" content="Enis Gjini is a full-stack developer in Pejë, Kosovo, and the founder of ANEN Builds. He makes real-time 3D product configurators and immersive websites.">
+  <link rel="canonical" href="https://enisgjinii.github.io/">
+  <meta name="theme-color" content="#0d0c0b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://enisgjinii.github.io/">
+  <meta property="og:title" content="Enis Gjini | 3D products people can touch">
+  <meta property="og:description" content="Real-time product configurators and immersive 3D websites, from Pejë, Kosovo.">
+  <meta property="og:image" content="https://enisgjinii.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Enis Gjini, 3D products people can touch, beside a 3D lamp taken apart">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Enis Gjini",
+    "url": "https://enisgjinii.github.io/",
+    "jobTitle": "Full-Stack Developer",
+    "worksFor": { "@type": "Organization", "name": "ANEN Builds", "url": "https://anenbuilds.com" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Pejë", "addressCountry": "XK" },
+    "knowsAbout": ["Three.js", "WebGL", "3D product configurators", "Next.js", "Shopify", "WebXR"],
+    "knowsLanguage": ["en", "sq"],
+    "sameAs": ["https://github.com/enisgjinii", "https://linkedin.com/in/enisgjinii"]
+  }
+  </script>
+
+  <!-- Set theme and preloader state before first paint, so nothing flashes. -->
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('js');
+      try {
+        root.dataset.theme = localStorage.getItem('theme') || 'dark';
+        if (!sessionStorage.getItem('seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('is-loading');
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="preloader" aria-hidden="true">
+    <svg class="preloader__logo" viewBox="0 0 120 120"><path pathLength="1" d="M60 14c26 0 44 16 44 34H16c0-18 18-34 44-34ZM60 48v46M36 104c0-8 10-12 24-12s24 4 24 12Z"/></svg>
+    <span class="preloader__count">0</span>
+  </div>
+  <div class="curtain" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"><b></b></i></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__name" href="#top">Enis Gjini</a>
+    <span class="nav__section" id="nav-section" aria-hidden="true"></span>
+    <div class="nav__tools">
+      <button class="chip" id="lang" type="button" lang="sq" aria-label="Shfaq faqen në shqip">Shqip</button>
+      <button class="chip" id="theme" type="button" aria-label="Switch to light theme" data-i18n-aria="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+      <button class="chip chip--solid" id="menu-open" type="button" aria-haspopup="dialog" data-i18n="menu">Menu</button>
+    </div>
+    <div class="nav__progress" aria-hidden="true"></div>
+  </header>
+
+  <dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+    <button class="chip chip--solid menu__close" type="button" data-i18n="close">Close</button>
+    <nav aria-label="Main">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#playground" data-i18n="nav.playground">Playground</a>
+      <a href="#github" data-i18n="nav.github">GitHub</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" id="top" data-section="Enis Gjini">
+      <div class="mesh" aria-hidden="true"></div>
+      <div class="hero__stage" id="hero-stage" aria-hidden="true">
+        <picture class="hero__poster"><source media="(max-aspect-ratio: 1/1)" srcset="/media/lamp-tall.webp"><img src="/media/lamp-wide.webp" alt="" fetchpriority="high"></picture>
+      </div>
+      <div class="hero__text">
+        <h1 class="hero__title" data-i18n="hero.title">3D products people can touch.</h1>
+        <p class="hero__lead" data-i18n="hero.lead">I’m Enis Gjini, full-stack developer and founder of ANEN Builds. I make real-time product configurators and immersive 3D websites.</p>
+        <div class="hero__cta">
+          <a class="btn btn--accent" data-magnetic href="#contact"><span data-i18n="cta.start">Start a project</span></a>
+          <a class="btn" data-magnetic href="#projects"><span data-i18n="cta.work">See projects</span></a>
+        </div>
+      </div>
+      <p class="hero__hint" data-i18n="hero.hint">Scroll to take it apart</p>
+    </section>
+
+    <section class="section about" id="about" data-section="About" data-section-key="nav.about">
+      <div class="wrap grid">
+        <h2 class="h2" data-lines data-i18n="about.title">I like the part where the product starts moving.</h2>
+        <div class="about__copy">
+          <p data-i18n="about.p1">I work from Pejë, Kosovo, and build the whole thing: the 3D scene, the interface around it, the pricing rules and the server behind them.</p>
+          <p data-i18n="about.p2">My studio, ANEN Builds, makes configurators, online shops and business software. I’m open to freelance work, collaborations and remote roles.</p>
+        </div>
+      </div>
+
+      <dl class="wrap stats">
+        <div><dd><span data-count="3">3</span>+</dd><dt data-i18n="stats.years">years building in public</dt></div>
+        <div><dd><span data-count="75">75</span>+</dd><dt data-i18n="stats.projects">public repositories</dt></div>
+        <div><dd><span data-count="5">5</span></dd><dt data-i18n="stats.countries">countries with live work</dt></div>
+      </dl>
+
+      <div class="wrap timeline">
+        <svg class="timeline__line" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0V100"/></svg>
+        <ol>
+          <li><time datetime="2023-10">2023</time><div><h3 data-i18n="tl.1.t">First repositories</h3><p data-i18n="tl.1.p">Joined GitHub in October and started publishing websites and PHP apps.</p></div></li>
+          <li><time datetime="2024">2024</time><div><h3 data-i18n="tl.2.t">Websites for real people</h3><p data-i18n="tl.2.p">A wedding invitation, landscaping companies and other small businesses.</p></div></li>
+          <li><time datetime="2025">2025</time><div><h3 data-i18n="tl.3.t">Extensions, AR and 3D</h3><p data-i18n="tl.3.p">FivSync for Chrome, AR.js Studio and the first product configurators.</p></div></li>
+          <li><time datetime="2026">2026</time><div><h3 data-i18n="tl.4.t">ANEN Builds</h3><p data-i18n="tl.4.p">Configurators, storefronts and platforms for companies in Germany, Australia, New Zealand, the United States and Kosovo.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="marquee" aria-hidden="true"><div class="marquee__track">Three.js<i></i>React Three Fiber<i></i>GSAP<i></i>WebGL<i></i>Next.js<i></i>TypeScript<i></i>Node.js<i></i>PHP<i></i>Laravel<i></i>Supabase<i></i>Shopify<i></i>AR.js<i></i></div></div>
+      <p class="sr" data-i18n="about.skills">Skills: Three.js, React Three Fiber, GSAP, WebGL, Next.js, TypeScript, Node.js, PHP, Laravel, Supabase, Shopify and AR.js.</p>
+    </section>
+
+    <section class="section services" id="services" data-section="Services" data-section-key="nav.services">
+      <div class="wrap">
+        <h2 class="h2" data-lines data-i18n="services.title">Five things I build.</h2>
+        <div class="services__row" id="services-row"></div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" data-section="Projects" data-section-key="nav.projects">
+      <div class="projects__head wrap">
+        <h2 class="h2" data-lines data-i18n="projects.title">Selected projects</h2>
+        <p data-i18n="projects.lead">Open any card for the role, the stack and what shipped.</p>
+      </div>
+      <div class="projects__view" id="projects-view" tabindex="0" role="region" aria-label="Projects" data-i18n-aria="nav.projects">
+        <ul class="projects__track" id="projects-track"></ul>
+      </div>
+    </section>
+
+    <section class="section playground" id="playground" data-section="Playground" data-section-key="nav.playground">
+      <div class="wrap">
+        <h2 class="h2" data-lines data-i18n="play.title">Go on, configure it.</h2>
+        <p class="lead" data-i18n="play.lead">A small working example of what I make for clients. Drag the lamp, change it, switch it on.</p>
+        <div class="play">
+          <div class="play__stage" id="play-stage" role="img" aria-label="3D lamp you can turn and customise" data-i18n-aria="play.aria"><p class="play__status" data-i18n="play.loading">Loading the 3D scene…</p></div>
+          <form class="play__panel glass" id="play-form">
+            <fieldset><legend data-i18n="play.colour">Colour</legend><div class="swatches" id="play-colours"></div></fieldset>
+            <fieldset><legend data-i18n="play.material">Material</legend><div class="segments">
+              <label><input type="radio" name="material" value="matte" checked><span data-i18n="play.matte">Matte</span></label>
+              <label><input type="radio" name="material" value="gloss"><span data-i18n="play.gloss">Gloss</span></label>
+              <label><input type="radio" name="material" value="metal"><span data-i18n="play.metal">Metal</span></label>
+              <label><input type="radio" name="material" value="glass"><span data-i18n="play.glass">Glass</span></label>
+            </div></fieldset>
+            <fieldset><legend data-i18n="play.light">Room light</legend><div class="segments">
+              <label><input type="radio" name="light" value="day"><span data-i18n="play.day">Day</span></label>
+              <label><input type="radio" name="light" value="dusk" checked><span data-i18n="play.dusk">Dusk</span></label>
+              <label><input type="radio" name="light" value="night"><span data-i18n="play.night">Night</span></label>
+            </div></fieldset>
+            <label class="range"><span data-i18n="play.glow">Lamp brightness</span><input type="range" name="glow" min="0" max="100" value="70"></label>
+            <label class="range"><span data-i18n="play.explode">Take apart</span><input type="range" name="explode" min="0" max="100" value="0"></label>
+            <button class="btn" type="reset"><span data-i18n="play.reset">Reset</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section github" id="github" data-section="GitHub" data-section-key="nav.github">
+      <div class="wrap">
+        <h2 class="h2" data-lines data-i18n="gh.title">What I’ve been committing.</h2>
+        <div class="glass github__graph">
+          <p id="gh-total"></p>
+          <div class="github__scroll" tabindex="0" role="region" aria-label="Contribution graph" data-i18n-aria="gh.graph"><div id="gh-graph"></div></div>
+        </div>
+        <div class="github__cols">
+          <div class="glass"><h3 data-i18n="gh.langs">Languages by repository</h3><ul class="langs" id="gh-langs"></ul></div>
+          <div class="glass"><h3 data-i18n="gh.repos">Recently updated</h3><ul class="repos" id="gh-repos"></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section voices" id="voices" data-section="Clients" data-section-key="nav.voices">
+      <div class="wrap">
+        <h2 class="h2" data-lines id="voices-title"></h2>
+        <div class="carousel" id="carousel" tabindex="0" role="region" aria-labelledby="voices-title"><ul class="carousel__track"></ul></div>
+        <div class="carousel__nav">
+          <button class="chip" type="button" data-dir="-1" aria-label="Previous" data-i18n-aria="prev">←</button>
+          <button class="chip" type="button" data-dir="1" aria-label="Next" data-i18n-aria="next">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" data-section="Contact" data-section-key="nav.contact">
+      <div class="wrap grid">
+        <div class="contact__intro">
+          <h2 class="h2" data-lines data-i18n="contact.title">Have a product worth turning around?</h2>
+          <p class="lead" data-i18n="contact.lead">Tell me what it is and what a customer should be able to change. That’s enough to start.</p>
+          <div class="contact__links" id="contact-links"></div>
+        </div>
+        <form class="contact__form glass" id="contact-form" novalidate>
+          <div class="field"><label for="f-name" data-i18n="form.name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="error" id="e-name"></p></div>
+          <div class="field"><label for="f-email" data-i18n="form.email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="error" id="e-email"></p></div>
+          <div class="field"><label for="f-message" data-i18n="form.message">What are you making?</label><textarea id="f-message" name="message" rows="5" required minlength="20" aria-describedby="e-message"></textarea><p class="error" id="e-message"></p></div>
+          <button class="btn btn--accent" type="submit"><span id="form-submit"></span></button>
+          <p class="form__note" id="form-note"></p>
+          <p class="form__status" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <p><span data-i18n="footer.time">Local time in Pejë</span> <time id="clock"></time></p>
+      <p><a href="https://github.com/enisgjinii">GitHub</a> <a href="https://linkedin.com/in/enisgjinii">LinkedIn</a> <a href="https://anenbuilds.com">ANEN Builds</a></p>
+      <a class="btn" data-magnetic href="#top"><span data-i18n="footer.top">Back to top</span></a>
+    </div>
+    <p class="footer__name" aria-hidden="true">Enis Gjini</p>
+  </footer>
+
+  <dialog class="case" id="case" aria-labelledby="case-title" data-lenis-prevent></dialog>
+  <noscript><style>.preloader,.curtain,.cursor,.play__panel{display:none!important}</style></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

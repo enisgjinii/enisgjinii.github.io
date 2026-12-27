@@ -1,0 +1,46 @@
+import Lenis from 'lenis';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { reduced, $, $$ } from './env.js';
+
+gsap.registerPlugin(ScrollTrigger);
+let lenis = null;
+
+export function initScroll() {
+  if (reduced) return;
+  lenis = new Lenis({ lerp: 0.12 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+}
+export const lockScroll = (on) => (on ? lenis?.stop() : lenis?.start());
+
+export function scrollToTarget(target, immediate = false) {
+  // Pinned sections move, so aim at the spacer GSAP leaves in their place.
+  const el = $(target), goal = el?.closest('.pin-spacer') ?? el;
+  if (lenis) lenis.scrollTo(target === '#top' ? 0 : goal, { immediate, force: true });
+  else goal?.scrollIntoView();
+}
+
+/** Section change under a curtain: covers the page, jumps, then reveals. */
+export function curtainTo(target) {
+  if (reduced) return scrollToTarget(target);
+  return gsap.timeline()
+    .set('.curtain', { visibility: 'visible', clipPath: 'inset(100% 0 0% 0)' })
+    .to('.curtain', { clipPath: 'inset(0% 0 0% 0)', duration: 0.45, ease: 'power3.in' })
+    .add(() => scrollToTarget(target, true))
+    .to('.curtain', { clipPath: 'inset(0% 0 100% 0)', duration: 0.6, ease: 'power3.out', delay: 0.08 })
+    .set('.curtain', { visibility: 'hidden' });
+}
+
+export function initAnchors() {
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    e.preventDefault();
+    if (a.closest('.menu')) { $('#menu').close(); curtainTo(id); } else scrollToTarget(id);
+    history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
+    // Move keyboard focus with the view.
+    const el = id === '#main' ? $('#main') : $(id);
+    if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); el.style.outline = 'none'; }
+  }));
+}
