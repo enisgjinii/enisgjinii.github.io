@@ -99,3 +99,4 @@ html{scrollbar-color:var(--accent) var(--bg-2)}
 .footer__name>*{transition:color .25s,translate .45s var(--ease)}
 @media(hover:hover){.footer__name>*:hover{color:var(--accent);translate:0 -.06em}}
 .footer__legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:22px 26px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+.github__years{margin:0 0 22px}.github__graph .github__all{font:400 .95rem var(--body);letter-spacing:0;color:var(--muted);margin:16px 0 0}

@@ -216,8 +216,10 @@
       <div class="wrap">
         <h2 class="h2" data-lines data-i18n="gh.title">What I’ve been committing.</h2>
         <div class="glass github__graph">
-          <p id="gh-total"></p>
+          <div class="filters github__years" id="gh-years" role="group" aria-label="Choose a year" data-i18n-aria="gh.pick"></div>
+          <p id="gh-total" aria-live="polite"></p>
           <div class="github__scroll" tabindex="0" role="region" aria-label="Contribution graph" data-i18n-aria="gh.graph"><div id="gh-graph"></div></div>
+          <p class="github__all" id="gh-all"></p>
         </div>
         <div class="github__cols">
           <div class="glass"><h3 data-i18n="gh.langs">Languages by repository</h3><ul class="langs" id="gh-langs"></ul></div>

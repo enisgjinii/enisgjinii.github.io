@@ -31,14 +31,38 @@ export async function initGithub() {
   const data = snap.value;
   const repos = (live.value ?? data?.repos ?? []).filter((r) => !config.hiddenRepos.includes(r.name));
 
-  if (data) $('#gh-graph').innerHTML = graph(data.weeks);
+  // "Last 12 months" first, then one entry per calendar year.
+  const periods = data ? [data, ...(data.years ?? [])] : [];
+  const allTime = (data?.years ?? []).reduce((sum, y) => sum + y.total, 0);
+  const picker = $('#gh-years');
+  let current = 0, locale = 'en-GB';
+  const showTotal = () => {
+    const p = periods[current];
+    if (!p) { $('#gh-total').textContent = t('gh.none'); return; }
+    const n = p.total.toLocaleString(locale);
+    $('#gh-total').textContent = p.year ? t('gh.year', { n, y: p.year }) : t('gh.total', { n });
+  };
+  const show = (i) => {
+    current = i;
+    if (periods[i]) $('#gh-graph').innerHTML = graph(periods[i].weeks);
+    [...picker.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    showTotal();
+  };
+  picker.innerHTML = periods.length > 1 ? periods.map((p) => `<button class="chip" type="button">${p.year ?? ''}</button>`).join('') : '';
+  [...picker.children].forEach((b, i) => b.addEventListener('click', () => {
+    show(i);
+    if (!reduced) gsap.from('#gh-graph rect', { scale: 0, transformOrigin: '50% 50%', duration: 0.35, stagger: { amount: 0.6, from: 'start' }, ease: 'back.out(2)' });
+  }));
+  show(0);
   const counts = {};
   repos.forEach((r) => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
   const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
   onLang(() => {
-    const locale = getLang() === 'sq' ? 'de-DE' : 'en-GB'; // Albanian writes numbers and dates the same way as German
-    $('#gh-total').textContent = data ? t('gh.total', { n: data.total.toLocaleString(locale) }) : t('gh.none');
+    locale = getLang() === 'sq' ? 'de-DE' : 'en-GB'; // Albanian writes numbers and dates the same way as German
+    if (picker.firstElementChild) picker.firstElementChild.textContent = t('gh.recent');
+    $('#gh-all').textContent = allTime ? t('gh.all', { n: allTime.toLocaleString(locale), y: data.years.at(-1).year }) : '';
+    showTotal();
     $('#gh-langs').innerHTML = langs.map(([l, n]) => `<li><span>${esc(l)}</span><span>${n}</span><i style="--w:${(n / langs[0][1]) * 100}%"></i></li>`).join('') || `<li>${t('gh.none')}</li>`;
     $('#gh-repos').innerHTML = repos.slice(0, 5).map((r) => `<li><a href="${esc(r.url)}"><b>${esc(r.name)}</b><span>${new Date(r.pushed).toLocaleDateString(locale, { day: 'numeric', month: getLang() === 'sq' ? 'numeric' : 'short' })}</span><span>${esc(r.description?.split(' — ')[0].slice(0, 110))}</span></a></li>`).join('') || `<li>${t('gh.none')}</li>`;
   });
