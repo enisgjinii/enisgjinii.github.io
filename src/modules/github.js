@@ -27,7 +27,7 @@ function graph(weeks) {
 
 export async function initGithub() {
   // The contribution calendar needs a token, so a workflow saves it at build time.
-  const [snap, live] = await Promise.allSettled([fetch('/github.json').then((r) => (r.ok ? r.json() : Promise.reject())), liveRepos()]);
+  const [snap, live] = await Promise.allSettled([fetch('/github.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject())), liveRepos()]);
   const data = snap.value;
   const repos = (live.value ?? data?.repos ?? []).filter((r) => !config.hiddenRepos.includes(r.name));
 
