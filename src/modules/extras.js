@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Flip } from 'gsap/Flip';
 import { archive } from '../data/archive.js';
 import { gigs, fiverr } from '../data/fiverr.js';
+import { projects } from '../data/projects.js';
 import { onLang, pick, t } from '../i18n/index.js';
 import { $, $$, esc, finePointer, reduced } from './env.js';
 import { curtainTo, lockScroll } from './scroll.js';
@@ -38,7 +39,12 @@ function initArchive() {
     filters.forEach((x) => x.setAttribute('aria-pressed', x === b));
     apply(true);
   }));
-  more.addEventListener('click', () => { all = true; apply(true); });
+  more.addEventListener('click', () => {
+    const hiddenBefore = items.filter((el) => el.hidden);
+    all = true; apply(true);
+    // The button disappears, so move focus to the first card it revealed.
+    hiddenBefore.find((el) => !el.hidden)?.querySelector('a').focus({ preventScroll: true });
+  });
   onLang(() => items.forEach((el, i) => { $('.work__line', el).textContent = pick(archive[i]); }));
   apply(false);
 }
@@ -91,6 +97,7 @@ function initPalette() {
     { label: t('palette.theme'), hint: t('palette.action'), run: () => $('#theme').click() },
     { label: t('palette.lang'), hint: t('palette.action'), run: () => $('#lang').click() },
     { label: 'Fiverr', hint: t('palette.link'), run: () => open(fiverr.url, '_blank', 'noopener') },
+    ...projects.map((p, i) => ({ label: pick(p).title ?? p.title, hint: pick(p).type, run: () => { curtainTo('#projects'); setTimeout(() => $$('#projects-track button')[i].click(), reduced ? 0 : 1100); } })),
     ...archive.map((p) => ({ label: p.title, hint: pick(p), run: () => open(p.url, '_blank', 'noopener') })),
   ];
   const render = () => {
@@ -99,10 +106,12 @@ function initPalette() {
     active = Math.min(active, Math.max(0, found.length - 1));
     list.innerHTML = found.map((e, i) => `<li role="option" id="opt-${i}" aria-selected="${i === active}"><b>${esc(e.label)}</b><span>${esc(e.hint)}</span></li>`).join('') || `<li class="is-empty">${t('palette.none')}</li>`;
     input.setAttribute('aria-activedescendant', found.length ? `opt-${active}` : '');
+    $('[aria-selected=true]', list)?.scrollIntoView({ block: 'nearest' });
     $$('[role=option]', list).forEach((li, i) => li.addEventListener('click', () => choose(found[i])));
     return found;
   };
-  const choose = (e) => { d.close(); e?.run(); };
+  // Run after the dialog has closed and handed focus back.
+  const choose = (e) => { d.close(); setTimeout(() => e?.run()); };
   const show = () => {
     if (d.open || $('dialog[open]')) return;
     entries = build(); input.value = ''; active = 0; input.placeholder = t('palette.hint');
@@ -131,7 +140,12 @@ export function initExtras() {
   // Cards rise into place; process cards shrink slightly as the next one covers them.
   ['#offers-list > li', '.footer__cols > *'].forEach((sel) => ScrollTrigger.batch(sel, { start: 'top 92%', once: true, onEnter: (els) => gsap.from(els, { y: 60, opacity: 0, duration: 0.9, stagger: 0.07, ease: 'expo.out', clearProps: 'all' }) }));
   const steps = $$('.step');
-  steps.slice(0, -1).forEach((s, i) => gsap.to(s.firstElementChild, { scale: 0.92, opacity: 0.45, ease: 'none', scrollTrigger: { trigger: steps[i + 1], start: 'top 80%', end: 'top 25%', scrub: true } }));
+  // Only the contents fade, so a covered card never shows through the one on top.
+  steps.slice(0, -1).forEach((s, i) => {
+    const when = () => ({ trigger: steps[i + 1], start: 'top 80%', end: 'top 25%', scrub: true });
+    gsap.to(s.firstElementChild, { scale: 0.92, ease: 'none', scrollTrigger: when() });
+    gsap.to(s.firstElementChild.children, { opacity: 0.25, ease: 'none', scrollTrigger: when() });
+  });
   gsap.to('.footer__cta-track', { xPercent: -50, duration: 18, ease: 'none', repeat: -1 });
   if (finePointer) addEventListener('pointermove', (e) => {
     const card = e.target.closest?.('.glass');

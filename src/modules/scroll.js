@@ -49,13 +49,19 @@ export function scrollToTarget(target, immediate = false) {
   else goal?.scrollIntoView();
 }
 
+/** Keyboard and screen reader focus follows the view. */
+function focusTarget(target) {
+  const el = $(target);
+  if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); el.style.outline = 'none'; }
+}
+
 /** Section change under a curtain: covers the page, jumps, then reveals. */
 export function curtainTo(target) {
-  if (reduced) return scrollToTarget(target);
+  if (reduced) { scrollToTarget(target); return focusTarget(target); }
   return gsap.timeline()
     .set('.curtain', { visibility: 'visible', clipPath: 'inset(100% 0 0% 0)' })
     .to('.curtain', { clipPath: 'inset(0% 0 0% 0)', duration: 0.45, ease: 'power3.in' })
-    .add(() => scrollToTarget(target, true))
+    .add(() => { scrollToTarget(target, true); focusTarget(target); })
     .to('.curtain', { clipPath: 'inset(0% 0 100% 0)', duration: 0.6, ease: 'power3.out', delay: 0.08 })
     .set('.curtain', { visibility: 'hidden' });
 }
@@ -66,8 +72,6 @@ export function initAnchors() {
     e.preventDefault();
     if (a.closest('.menu')) { $('#menu').close(); curtainTo(id); } else scrollToTarget(id);
     history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
-    // Move keyboard focus with the view.
-    const el = id === '#main' ? $('#main') : $(id);
-    if (el) { el.tabIndex = -1; el.focus({ preventScroll: true }); el.style.outline = 'none'; }
+    focusTarget(id);
   }));
 }

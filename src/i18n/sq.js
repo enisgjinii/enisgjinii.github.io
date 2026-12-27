@@ -14,6 +14,7 @@ export const sq = {
   'gh.title': 'Çfarë kam publikuar së fundi.', 'gh.graph': 'Grafiku i kontributeve', 'gh.langs': 'Gjuhët sipas depove', 'gh.repos': 'Të përditësuara së fundi',
   'contact.title': 'Ke një produkt që ia vlen ta rrotullosh?', 'contact.lead': 'Më trego çfarë është dhe çfarë duhet të ndryshojë klienti. Kaq mjafton për fillim.',
   'form.name': 'Emri yt', 'form.email': 'Email-i yt', 'form.message': 'Çfarë po ndërton?',
+  'aria.sections': 'Seksionet', 'aria.page': 'Në këtë faqe', 'aria.search': 'Kërko', 'aria.think': 'Si mendoj', 'aria.main': 'Kryesore', 'aria.footer': 'Fundi i faqes',
   'nav.work': 'Punët', 'nav.offers': 'Çmimet', 'nav.process': 'Procesi', 'palette.open': 'Kërko në faqe',
   'work.title': 'Më shumë punë aktive.', 'work.lead': 'Dyqane, konfiguratorë, faqe dhe aplikacione që mund t’i hapësh tani.', 'work.filter': 'Filtro projektet', 'work.all': 'Të gjitha', 'work.store': 'Dyqane', 'work.web': 'Faqe', 'work.app': 'Aplikacione', 'work.more': 'Shfaqi të gjitha',
   'process.title': 'Si zhvillohet një projekt.',

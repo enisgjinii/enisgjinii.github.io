@@ -61,7 +61,7 @@
   <header class="nav" id="nav">
     <a class="nav__name" href="#top">Enis Gjini</a>
     <span class="nav__section" id="nav-section" aria-hidden="true"></span>
-    <nav class="nav__links" aria-label="Sections"><a href="#about" data-i18n="nav.about">About</a><a href="#services" data-i18n="nav.services">Services</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#work" data-i18n="nav.work">Work</a><a href="#offers" data-i18n="nav.offers">Prices</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav>
+    <nav class="nav__links" aria-label="Sections" data-i18n-aria="aria.sections"><a href="#about" data-i18n="nav.about">About</a><a href="#services" data-i18n="nav.services">Services</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#work" data-i18n="nav.work">Work</a><a href="#offers" data-i18n="nav.offers">Prices</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav>
     <div class="nav__tools">
       <button class="chip chip--key" id="palette-open" type="button" aria-label="Search the site" data-i18n-aria="palette.open">⌘K</button>
       <button class="chip" id="lang" type="button" lang="sq" aria-label="Shfaq faqen në shqip">Shqip</button>
@@ -71,9 +71,9 @@
     <div class="nav__progress" aria-hidden="true"></div>
   </header>
 
-  <dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+  <dialog class="menu" id="menu" aria-label="Menu" data-i18n-aria="menu" data-lenis-prevent>
     <button class="chip chip--solid menu__close" type="button" data-i18n="close">Close</button>
-    <nav aria-label="Main">
+    <nav aria-label="Main" data-i18n-aria="aria.main">
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#services" data-i18n="nav.services">Services</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
@@ -85,8 +85,8 @@
     </nav>
   </dialog>
 
-  <nav class="rail" id="rail" aria-label="On this page"></nav>
-  <dialog class="palette" id="palette" aria-label="Search" data-lenis-prevent><input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Search" autocomplete="off"><ul id="palette-list" role="listbox"></ul></dialog>
+  <nav class="rail" id="rail" aria-label="On this page" data-i18n-aria="aria.page"></nav>
+  <dialog class="palette" id="palette" aria-label="Search" data-i18n-aria="aria.search" data-lenis-prevent><input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-label="Search" data-i18n-aria="aria.search" autocomplete="off"><ul id="palette-list" role="listbox"></ul></dialog>
 
   <main id="main">
     <section class="hero" id="top" data-section="Enis Gjini">
@@ -134,7 +134,7 @@
       <p class="sr" data-i18n="about.skills">Skills: Three.js, React Three Fiber, GSAP, WebGL, Next.js, TypeScript, Node.js, PHP, Laravel, Supabase, Shopify and AR.js.</p>
     </section>
 
-    <section class="manifesto" aria-label="How I think"><div class="wrap"><p id="manifesto"></p></div></section>
+    <section class="manifesto" aria-label="How I think" data-i18n-aria="aria.think"><div class="wrap"><p id="manifesto"></p></div></section>
 
     <section class="section services" id="services" data-section="Services" data-section-key="nav.services">
       <div class="wrap">
@@ -262,7 +262,7 @@
     <a class="footer__cta" href="#contact" aria-label="Start a project" data-i18n-aria="cta.start"><span class="footer__cta-track" aria-hidden="true"><span data-i18n="footer.cta">Let’s build it</span><span data-i18n="footer.cta">Let’s build it</span><span data-i18n="footer.cta">Let’s build it</span><span data-i18n="footer.cta">Let’s build it</span></span></a>
     <div class="wrap footer__cols">
       <div><h2 data-i18n="footer.time">Local time in Prizren</h2><p class="footer__time"><time id="clock"></time></p><a class="btn" data-magnetic href="#top"><span data-i18n="footer.top">Back to top</span></a></div>
-      <nav aria-label="Footer"><h2 data-i18n="footer.explore">Explore</h2><a href="#about" data-i18n="nav.about">About</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#work" data-i18n="nav.work">Work</a><a href="#playground" data-i18n="nav.playground">Playground</a><a href="#offers" data-i18n="nav.offers">Prices</a></nav>
+      <nav aria-label="Footer" data-i18n-aria="aria.footer"><h2 data-i18n="footer.explore">Explore</h2><a href="#about" data-i18n="nav.about">About</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#work" data-i18n="nav.work">Work</a><a href="#playground" data-i18n="nav.playground">Playground</a><a href="#offers" data-i18n="nav.offers">Prices</a></nav>
       <div><h2 data-i18n="footer.else">Elsewhere</h2><a href="https://github.com/enisgjinii">GitHub</a><a href="https://www.linkedin.com/in/enisgjini">LinkedIn</a><a href="https://www.fiverr.com/enisgjini">Fiverr</a><a href="https://www.behance.net/enisgjini">Behance</a><a href="https://x.com/_enisgjini">X</a></div>
       <div><h2 data-i18n="footer.company">My company</h2><a href="https://anenbuilds.com">ANEN Builds</a></div>
     </div>
